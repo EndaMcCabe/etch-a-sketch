@@ -1,0 +1,18 @@
+#container {
+  display: flex;
+  border: 2px solid blue;
+  flex-flow: row wrap;
+  min-height: fit-content;
+  margin: 0;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  width: fit-content;
+  margin-right: auto;
+}
+
+.pix {
+  height: 150px;
+  width: 150px;
+  border: 1px solid black;
+}
