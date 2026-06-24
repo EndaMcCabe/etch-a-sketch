@@ -3,17 +3,19 @@ let redrawButton = document.getElementById("redraw");
 
 function drawGrid(size) {
   for (let i = 0; i < size * size; i++) {
-    createElement(container);
+    createElement(container, size);
   }
 }
 
 for (let i = 0; i < 16 * 16; i++) {
-  createElement(container);
+  createElement(container, 16);
 }
 
-function createElement(e) {
+function createElement(e, size) {
   let newDiv = document.createElement("div");
+  let widthCalculation = (1 / size) * 100;
   newDiv.classList.add("pix");
+  newDiv.style.width = `${widthCalculation}%`;
   e.appendChild(newDiv);
   let pixels = document.querySelectorAll("div.pix");
   for (let p of pixels) {
@@ -37,7 +39,7 @@ function clearGrid() {
   container.remove();
   let size = prompt("How big do you want the grid to be: ");
   while (size > 20) {
-    size = prompt("How big do you want the grid to be: ");
+    size = prompt("How big do you want the grid to be: (Max -> 20)");
   }
   container = document.createElement("div");
   container.id = "container";
